@@ -1,0 +1,763 @@
+<style>
+.pcw-wrapper {
+  max-width: 580px;
+  margin: 40px auto;
+  padding: 32px;
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #e0e0e0;
+  font-family: inherit;
+  box-sizing: border-box;
+  text-align: left;
+}
+.pcw-wrapper * {
+  box-sizing: border-box;
+}
+.pcw-header {
+  margin-bottom: 24px;
+  border-bottom: 1px solid #eeeeee;
+  padding-bottom: 16px;
+}
+.pcw-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #111111;
+}
+.pcw-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.5;
+}
+.pcw-hidden {
+  display: none !important;
+}
+.pcw-mt-12 {
+  margin-top: 12px;
+}
+.pcw-question {
+  font-size: 15px;
+  font-weight: 500;
+  color: #111111;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+.pcw-question span {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #777777;
+  margin-top: 4px;
+}
+.pcw-summary-tag {
+  display: inline-block;
+  font-size: 12px;
+  color: #444444;
+  background: #f5f5f5;
+  border: 1px solid #e5e5e5;
+  padding: 6px 12px;
+  margin-bottom: 16px;
+}
+.pcw-quick-btns {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.pcw-qbtn {
+  flex: 1;
+  padding: 10px 8px;
+  border: 1px solid #dcdcdc;
+  background: #ffffff;
+  color: #111111;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.pcw-qbtn:hover {
+  border-color: #111111;
+}
+.pcw-qbtn.active {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+.pcw-quick-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.pcw-pbtn {
+  padding: 6px 12px;
+  border: 1px solid #dcdcdc;
+  background: #fafafa;
+  color: #222222;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.pcw-pbtn:hover {
+  border-color: #111111;
+  background: #ffffff;
+}
+.pcw-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pcw-label {
+  font-size: 14px;
+  color: #333333;
+  white-space: nowrap;
+}
+.pcw-unit {
+  font-size: 14px;
+  color: #666666;
+}
+.pcw-wrapper input[type="number"],
+.pcw-wrapper input[type="text"],
+.pcw-wrapper input[type="time"],
+.pcw-wrapper input[type="date"],
+.pcw-wrapper textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #cccccc;
+  background: #ffffff;
+  color: #111111;
+  font-size: 14px;
+  font-family: inherit;
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.pcw-wrapper input:focus,
+.pcw-wrapper textarea:focus {
+  border-color: #111111;
+}
+.pcw-wrapper textarea[readonly] {
+  background: #fafafa;
+  color: #555555;
+  font-size: 12px;
+  line-height: 1.4;
+  resize: none;
+}
+.pcw-hint {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #555555;
+}
+.pcw-btn-group {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+.pcw-btn-dark {
+  flex: 2;
+  padding: 12px 20px;
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #111111;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s, color 0.2s;
+}
+.pcw-btn-dark:hover {
+  background: #333333;
+  border-color: #333333;
+}
+.pcw-btn-dark:disabled {
+  background: #777777;
+  border-color: #777777;
+  cursor: wait;
+}
+.pcw-btn-outline {
+  flex: 1;
+  padding: 12px 16px;
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #cccccc;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.2s;
+}
+.pcw-btn-outline:hover {
+  border-color: #111111;
+}
+.pcw-result-box {
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+  padding: 24px;
+}
+.pcw-price-header {
+  text-align: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e5e5;
+}
+.pcw-price-caption {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #777777;
+}
+.pcw-total-price {
+  font-size: 32px;
+  font-weight: 600;
+  color: #111111;
+  margin: 6px 0;
+}
+.pcw-photos-info {
+  font-size: 13px;
+  color: #555555;
+}
+.pcw-extras-box {
+  margin: 16px 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e5e5;
+}
+.pcw-extras-label {
+  font-size: 13px;
+  color: #555555;
+  margin-bottom: 8px;
+}
+.pcw-tax-btns {
+  display: flex;
+  gap: 8px;
+}
+.pcw-tbtn {
+  flex: 1;
+  padding: 9px 10px;
+  border: 1px solid #cccccc;
+  background: #ffffff;
+  color: #111111;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.pcw-tbtn:hover {
+  border-color: #111111;
+}
+.pcw-tbtn.active {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+.pcw-kids-wrap {
+  margin-top: 12px;
+}
+.pcw-kbtn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border: 1px solid #cccccc;
+  background: #ffffff;
+  color: #111111;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.pcw-kbtn:hover {
+  border-color: #111111;
+}
+.pcw-kbtn.active {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+.pcw-legal-note {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #777777;
+}
+.pcw-details-list {
+  margin: 16px 0;
+  font-size: 14px;
+}
+.pcw-detail-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #333333;
+}
+.pcw-timeline {
+  margin-top: 16px;
+  font-size: 12px;
+}
+.pcw-timeline-bar {
+  display: flex;
+  height: 6px;
+  background: #e5e5e5;
+  margin-bottom: 8px;
+}
+.pcw-bar-shoot {
+  background: #111111;
+  width: 80%;
+}
+.pcw-bar-road {
+  background: #a3a3a3;
+  width: 20%;
+}
+.pcw-timeline-legend {
+  display: flex;
+  justify-content: space-between;
+  color: #666666;
+}
+.pcw-status-msg {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #111111;
+  background: #f0f0f0;
+  border: 1px solid #dcdcdc;
+  padding: 12px;
+  text-align: center;
+}
+@media (max-width: 480px) {
+  .pcw-wrapper {
+    padding: 20px 16px;
+  }
+  .pcw-btn-group,
+  .pcw-tax-btns {
+    flex-direction: column;
+  }
+}
+</style>
+<div id="photo-calc-widget" class="pcw-wrapper">
+  <div class="pcw-header">
+    <h2 class="pcw-title">Калькулятор стоимости съёмки</h2>
+    <p class="pcw-subtitle">Укажите длительность и место проведения для расчёта цены с учётом выезда</p>
+  </div>
+  <div class="pcw-step" id="step-1">
+    <div class="pcw-question">
+      1. На сколько часов планируете съёмку? <span>(минимум 2 часа)</span>
+    </div>
+    <div class="pcw-controls">
+      <div class="pcw-quick-btns">
+        <button type="button" class="pcw-qbtn active" data-hours="2">2 часа</button>
+        <button type="button" class="pcw-qbtn" data-hours="3">3 часа</button>
+        <button type="button" class="pcw-qbtn" data-hours="4">4 часа</button>
+        <button type="button" class="pcw-qbtn" data-hours="5">5 часов</button>
+      </div>
+      <div class="pcw-input-row">
+        <input type="number" id="pcw-hours" min="2" step="1" value="2">
+        <span class="pcw-unit">ч.</span>
+        <button type="button" id="pcw-next-1" class="pcw-btn-dark">Далее</button>
+      </div>
+      <div class="pcw-hint" id="pcw-photos-hint">
+        В пакет включено: <strong>от 50 фотографий</strong> в цветокоррекции
+      </div>
+    </div>
+  </div>
+  <div class="pcw-step pcw-hidden" id="step-2">
+    <div class="pcw-summary-tag" id="reply-1"></div>
+    <div class="pcw-question">
+      2. Где пройдёт мероприятие и во сколько начало?
+      <span>Расчёт дороги от ст. Мытищи на общественном транспорте</span>
+    </div>
+    <div class="pcw-controls">
+      <div class="pcw-quick-places">
+        <button type="button" class="pcw-pbtn" data-place="Мытищи">Мытищи</button>
+        <button type="button" class="pcw-pbtn" data-place="Москва, ВДНХ">ВДНХ</button>
+        <button type="button" class="pcw-pbtn" data-place="Королёв">Королёв</button>
+        <button type="button" class="pcw-pbtn" data-place="Пушкино">Пушкино</button>
+        <button type="button" class="pcw-pbtn" data-place="Москва, центр">Центр Москвы</button>
+      </div>
+      <input type="text" id="pcw-address" placeholder="Или введите город, район, метро / адрес">
+      <div class="pcw-input-row pcw-mt-12">
+        <label for="pcw-time" class="pcw-label">Начало съёмки:</label>
+        <input type="time" id="pcw-time" value="12:00">
+      </div>
+      <div class="pcw-btn-group">
+        <button type="button" id="pcw-back-1" class="pcw-btn-outline">Назад</button>
+        <button type="button" id="pcw-calc-btn" class="pcw-btn-dark">Рассчитать стоимость</button>
+      </div>
+    </div>
+  </div>
+  <div class="pcw-step pcw-hidden" id="step-3">
+    <div class="pcw-summary-tag" id="reply-2"></div>
+    <div class="pcw-result-box">
+      <div class="pcw-price-header">
+        <span class="pcw-price-caption">Предварительная стоимость</span>
+        <div class="pcw-total-price" id="res-total">7 280 ₽</div>
+        <span class="pcw-photos-info" id="res-photos">От 50 готовых фотографий</span>
+      </div>
+      <div class="pcw-extras-box">
+        <div class="pcw-extras-label">Статус плательщика (налог НПД):</div>
+        <div class="pcw-tax-btns">
+          <button type="button" class="pcw-tbtn active" data-tax="4">Частное лицо (4%)</button>
+          <button type="button" class="pcw-tbtn" data-tax="6">Организация (6%)</button>
+        </div>
+        <div class="pcw-kids-wrap">
+          <button type="button" class="pcw-kbtn" id="pcw-kids-btn" data-active="0">
+            <span>Работа с детьми</span>
+            <strong>+ 5 000 ₽</strong>
+          </button>
+          <div class="pcw-legal-note">
+            Оформление личной медицинской книжки согласно требованиям, изложенным в Приказе Минздрава РФ № 29н и Приказе Роспотребнадзора № 402
+          </div>
+        </div>
+      </div>
+      <div class="pcw-details-list">
+        <div class="pcw-detail-row">
+          <span id="res-work-label">Съёмка (2 ч × 3 500 ₽)</span>
+          <strong id="res-work-cost">7 000 ₽</strong>
+        </div>
+        <div class="pcw-detail-row">
+          <span id="res-travel-label">Выезд (Мытищи)</span>
+          <strong id="res-travel-cost">0 ₽</strong>
+        </div>
+        <div class="pcw-detail-row pcw-hidden" id="res-kids-row">
+          <span>Работа с детьми (медкнижка)</span>
+          <strong id="res-kids-cost">+ 5 000 ₽</strong>
+        </div>
+        <div class="pcw-detail-row">
+          <span id="res-tax-label">Налог (частное лицо, 4%)</span>
+          <strong id="res-tax-cost">+ 280 ₽</strong>
+        </div>
+      </div>
+      <div class="pcw-timeline">
+        <div class="pcw-timeline-bar">
+          <div class="pcw-bar-shoot" id="bar-shoot"></div>
+          <div class="pcw-bar-road" id="bar-road"></div>
+        </div>
+        <div class="pcw-timeline-legend">
+          <span>Съёмка: <b id="leg-shoot">2 ч</b></span>
+          <span>Дорога туда-обратно: <b id="leg-road">~30 мин</b></span>
+        </div>
+      </div>
+      <div class="pcw-btn-group">
+        <button type="button" id="pcw-reset-btn" class="pcw-btn-outline">Изменить параметры</button>
+        <button type="button" id="pcw-book-btn" class="pcw-btn-dark">Заказать съёмку</button>
+      </div>
+    </div>
+  </div>
+  <div class="pcw-step pcw-hidden" id="step-4">
+    <div class="pcw-question">
+      3. Оставьте контакты для бронирования
+      <span>Я свяжусь с вами для уточнения деталей и подтверждения даты</span>
+    </div>
+    <div class="pcw-controls">
+      <input type="text" id="pcw-client-name" placeholder="Ваше имя">
+      <input type="text" id="pcw-client-contact" class="pcw-mt-12" placeholder="Телефон или Telegram (@username)">
+      <div class="pcw-input-row pcw-mt-12">
+        <label for="pcw-client-date" class="pcw-label">Дата съёмки:</label>
+        <input type="date" id="pcw-client-date">
+      </div>
+      <textarea id="pcw-order-summary" class="pcw-mt-12" rows="4" readonly></textarea>
+      <div class="pcw-btn-group">
+        <button type="button" id="pcw-back-to-res" class="pcw-btn-outline">Назад</button>
+        <button type="button" id="pcw-submit-order" class="pcw-btn-dark">Отправить заявку</button>
+      </div>
+      <div class="pcw-status-msg pcw-hidden" id="pcw-order-status"></div>
+    </div>
+  </div>
+</div>
+<script>
+window.PCW_CONFIG = {
+  HOURLY_RATE: 3500,
+  PHOTOS_PER_HOUR: 25,
+  COST_PER_HALF_HOUR: 300,
+  ORIGIN_LAT: 55.9142,
+  ORIGIN_LON: 37.7606,
+  RENDER_API_URL: 'https://wfolio-calc-webhook.onrender.com/api/order',
+  KNOWN_DESTINATIONS: [
+    { keywords: ['королёв', 'королев', 'подлипки', 'болшево'], mins: 20 },
+    { keywords: ['пушкино', 'мамонтовка', 'клязьма', 'тарасовка'], mins: 22 },
+    { keywords: ['ростокино', 'северянин', 'золотой вавилон', 'европолис'], mins: 18 },
+    { keywords: ['медведково', 'бабушкинская', 'свиблово', 'отрадное', 'алтуфьево'], mins: 28 },
+    { keywords: ['ботанический сад', 'останкино', 'алексеевская', 'рижская'], mins: 32 },
+    { keywords: ['комсомольская', 'три вокзала', 'ярославский вокзал', 'красносельская'], mins: 35 },
+    { keywords: ['сокольники', 'преображенская', 'электрозаводская', 'бауманская'], mins: 42 },
+    { keywords: ['щёлково', 'щелково', 'ивантеевка', 'фрязино'], mins: 40 },
+    { keywords: ['долгопрудный', 'лобня', 'химки'], mins: 50 },
+    { keywords: ['балашиха', 'реутов', 'новогиреево', 'перово'], mins: 55 },
+    { keywords: ['центр', 'китай-город', 'охотный ряд', 'тверская', 'арбат', 'парк горького', 'зарядье', 'кремль', 'чистые пруды', 'курская', 'павелецкая', 'белорусская', 'маяковская'], mins: 50 },
+    { keywords: ['москва-сити', 'деловой центр', 'фили', 'кутузовская', 'парк победы'], mins: 60 },
+    { keywords: ['люберцы', 'котельники', 'выхино', 'жулебино'], mins: 65 },
+    { keywords: ['одинцово', 'красногорск', 'митино', 'тушино'], mins: 70 },
+    { keywords: ['подольск', 'домодедово', 'видное'], mins: 85 }
+  ]
+};
+window.PCW_UTILS = {
+  getDistanceKm: function(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  },
+  estimateTravelMinutes: async function(address) {
+    const cfg = window.PCW_CONFIG;
+    const lower = address.toLowerCase();
+    for (let i = 0; i < cfg.KNOWN_DESTINATIONS.length; i++) {
+      const item = cfg.KNOWN_DESTINATIONS[i];
+      for (let j = 0; j < item.keywords.length; j++) {
+        if (lower.includes(item.keywords[j])) {
+          return item.mins;
+        }
+      }
+    }
+    try {
+      const query = encodeURIComponent(address + ', Россия');
+      const baseUrl = 'https://' + 'nominatim.openstreetmap.org' + '/search?format=json&limit=1&q=';
+      const response = await fetch(baseUrl + query, {
+        headers: { 'Accept-Language': 'ru' }
+      });
+      const data = await response.json();
+      if (data && data.length > 0) {
+        const destLat = parseFloat(data[0].lat);
+        const destLon = parseFloat(data[0].lon);
+        const directKm = window.PCW_UTILS.getDistanceKm(cfg.ORIGIN_LAT, cfg.ORIGIN_LON, destLat, destLon);
+        const roadKm = directKm * 1.25;
+        const estimatedMins = Math.round((roadKm / 30) * 60 + 15);
+        return Math.max(15, Math.min(180, estimatedMins));
+      }
+    } catch (e) {}
+    return lower.includes('москва') ? 50 : 60;
+  }
+};
+</script>
+<script>
+window.PCW_STATE = {
+  hours: 2,
+  photos: 50,
+  address: '',
+  startTime: '12:00',
+  workCost: 7000,
+  travelCost: 0,
+  travelLabel: '',
+  taxRate: 4,
+  taxAmount: 280,
+  kidsWork: false,
+  kidsCost: 0,
+  totalCost: 7280
+};
+window.recalculateExtrasUI = function() {
+  const st = window.PCW_STATE;
+  const kidsCost = st.kidsWork ? 5000 : 0;
+  const subtotal = st.workCost + st.travelCost + kidsCost;
+  const taxAmount = Math.round(subtotal * (st.taxRate / 100));
+  const total = subtotal + taxAmount;
+  st.kidsCost = kidsCost;
+  st.taxAmount = taxAmount;
+  st.totalCost = total;
+  const kidsRow = document.getElementById('res-kids-row');
+  if (kidsRow) {
+    kidsRow.classList.toggle('pcw-hidden', !st.kidsWork);
+  }
+  const payerLabel = st.taxRate === 6 ? 'организация, 6%' : 'частное лицо, 4%';
+  document.getElementById('res-tax-label').textContent = 'Налог (' + payerLabel + ')';
+  document.getElementById('res-tax-cost').textContent = '+ ' + taxAmount.toLocaleString('ru-RU') + ' ₽';
+  document.getElementById('res-total').textContent = total.toLocaleString('ru-RU') + ' ₽';
+};
+document.addEventListener('DOMContentLoaded', function() {
+  const widget = document.getElementById('photo-calc-widget');
+  const cfg = window.PCW_CONFIG;
+  if (!widget || !cfg) return;
+  const hoursInput = document.getElementById('pcw-hours');
+  const photosHint = document.getElementById('pcw-photos-hint');
+  const qBtns = document.querySelectorAll('.pcw-qbtn');
+  const pBtns = document.querySelectorAll('.pcw-pbtn');
+  const tBtns = document.querySelectorAll('.pcw-tbtn');
+  const kidsBtn = document.getElementById('pcw-kids-btn');
+  const addressInput = document.getElementById('pcw-address');
+  function updateHoursUI(val) {
+    let h = Math.max(2, Math.floor(Number(val) || 2));
+    hoursInput.value = h;
+    photosHint.innerHTML = 'В пакет включено: <strong>от ' + (h * cfg.PHOTOS_PER_HOUR) + ' фотографий</strong> в цветокоррекции';
+    qBtns.forEach(function(b) {
+      b.classList.toggle('active', Number(b.dataset.hours) === h);
+    });
+  }
+  qBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      updateHoursUI(btn.dataset.hours);
+    });
+  });
+  hoursInput.addEventListener('change', function() {
+    updateHoursUI(hoursInput.value);
+  });
+  pBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      addressInput.value = btn.dataset.place;
+    });
+  });
+  tBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      tBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      window.PCW_STATE.taxRate = Number(btn.dataset.tax) || 4;
+      window.recalculateExtrasUI();
+    });
+  });
+  if (kidsBtn) {
+    kidsBtn.addEventListener('click', function() {
+      window.PCW_STATE.kidsWork = !window.PCW_STATE.kidsWork;
+      kidsBtn.classList.toggle('active', window.PCW_STATE.kidsWork);
+      kidsBtn.dataset.active = window.PCW_STATE.kidsWork ? '1' : '0';
+      window.recalculateExtrasUI();
+    });
+  }
+  document.getElementById('pcw-next-1').addEventListener('click', function() {
+    const h = Number(hoursInput.value);
+    document.getElementById('reply-1').textContent = 'Длительность: ' + h + ' ч. (от ' + (h * cfg.PHOTOS_PER_HOUR) + ' фото)';
+    document.getElementById('step-1').classList.add('pcw-hidden');
+    document.getElementById('step-2').classList.remove('pcw-hidden');
+  });
+  document.getElementById('pcw-back-1').addEventListener('click', function() {
+    document.getElementById('step-2').classList.add('pcw-hidden');
+    document.getElementById('step-1').classList.remove('pcw-hidden');
+  });
+  document.getElementById('pcw-reset-btn').addEventListener('click', function() {
+    document.getElementById('step-3').classList.add('pcw-hidden');
+    document.getElementById('step-1').classList.remove('pcw-hidden');
+  });
+  document.getElementById('pcw-back-to-res').addEventListener('click', function() {
+    document.getElementById('step-4').classList.add('pcw-hidden');
+    document.getElementById('pcw-order-status').classList.add('pcw-hidden');
+    document.getElementById('step-3').classList.remove('pcw-hidden');
+  });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const widget = document.getElementById('photo-calc-widget');
+  const cfg = window.PCW_CONFIG;
+  const utils = window.PCW_UTILS;
+  const st = window.PCW_STATE;
+  if (!widget || !cfg || !utils || !st) return;
+  const COST_PER_MINUTE = cfg.COST_PER_HALF_HOUR / 30;
+  const hoursInput = document.getElementById('pcw-hours');
+  const addressInput = document.getElementById('pcw-address');
+  const calcBtn = document.getElementById('pcw-calc-btn');
+  calcBtn.addEventListener('click', async function() {
+    const address = addressInput.value.trim();
+    const timeStr = document.getElementById('pcw-time').value;
+    if (!address) {
+      alert('Пожалуйста, выберите локацию или введите примерный адрес.');
+      return;
+    }
+    const h = Number(hoursInput.value);
+    const workCost = h * cfg.HOURLY_RATE;
+    const photosCount = h * cfg.PHOTOS_PER_HOUR;
+    const timeParts = timeStr.split(':').map(Number);
+    const totalMinutes = timeParts[0] * 60 + timeParts[1];
+    const isDaytime = totalMinutes >= 9 * 60 && totalMinutes <= 22 * 60;
+    const lowerAddr = address.toLowerCase();
+    const isMytishchi = lowerAddr.includes('мытищи');
+    const isVDNH = lowerAddr.includes('вднх') ||
+                   lowerAddr.includes('выставка достижений') ||
+                   lowerAddr.includes('проспект мира, 119');
+    calcBtn.disabled = true;
+    const originalBtnText = calcBtn.textContent;
+    calcBtn.textContent = 'Считаю маршрут...';
+    let oneWayMins = 20;
+    let travelCost = 0;
+    let travelLabel = '';
+    if (isMytishchi) {
+      oneWayMins = 15;
+      travelCost = 0;
+      travelLabel = 'Выезд (Мытищи — бесплатно)';
+    } else if (isVDNH && isDaytime) {
+      oneWayMins = 30;
+      travelCost = 300;
+      travelLabel = 'Выезд в район ВДНХ (дневной тариф)';
+    } else {
+      oneWayMins = await utils.estimateTravelMinutes(address);
+      travelCost = Math.round((oneWayMins * COST_PER_MINUTE) / 50) * 50;
+      travelLabel = 'Выезд от ст. Мытищи (~' + oneWayMins + ' мин в пути)';
+    }
+    calcBtn.disabled = false;
+    calcBtn.textContent = originalBtnText;
+    const roundTripMins = oneWayMins * 2;
+    const shootMins = h * 60;
+    const shootPct = Math.round((shootMins / (shootMins + roundTripMins)) * 100);
+    st.hours = h;
+    st.photos = photosCount;
+    st.address = address;
+    st.startTime = timeStr;
+    st.workCost = workCost;
+    st.travelCost = travelCost;
+    st.travelLabel = travelLabel;
+    document.getElementById('reply-2').textContent = address + ', начало в ' + timeStr;
+    document.getElementById('res-photos').textContent = 'От ' + photosCount + ' готовых фотографий';
+    document.getElementById('res-work-label').textContent = 'Съёмка (' + h + ' ч × ' + cfg.HOURLY_RATE.toLocaleString('ru-RU') + ' ₽)';
+    document.getElementById('res-work-cost').textContent = workCost.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('res-travel-label').textContent = travelLabel;
+    document.getElementById('res-travel-cost').textContent = travelCost === 0
+      ? '0 ₽ (бесплатно)'
+      : '+ ' + travelCost.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('bar-shoot').style.width = shootPct + '%';
+    document.getElementById('bar-road').style.width = (100 - shootPct) + '%';
+    document.getElementById('leg-shoot').textContent = h + ' ч';
+    document.getElementById('leg-road').textContent = '~' + roundTripMins + ' мин';
+    window.recalculateExtrasUI();
+    document.getElementById('step-2').classList.add('pcw-hidden');
+    document.getElementById('step-3').classList.remove('pcw-hidden');
+  });
+  document.getElementById('pcw-book-btn').addEventListener('click', function() {
+    const payerText = st.taxRate === 6 ? 'Организация (6%)' : 'Частное лицо (4%)';
+    const kidsLine = st.kidsWork ? 'Работа с детьми (медкнижка): + 5 000 ₽\n' : '';
+    const summaryText =
+      'Длительность: ' + st.hours + ' ч. (от ' + st.photos + ' фото)\n' +
+      'Локация: ' + st.address + ' (начало в ' + st.startTime + ')\n' +
+      'Логистика: ' + st.travelLabel + ' (' + st.travelCost + ' ₽)\n' +
+      kidsLine +
+      'Налог (' + payerText + '): + ' + st.taxAmount.toLocaleString('ru-RU') + ' ₽\n' +
+      'Итоговая стоимость: ' + st.totalCost.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('pcw-order-summary').value = summaryText;
+    document.getElementById('step-3').classList.add('pcw-hidden');
+    document.getElementById('step-4').classList.remove('pcw-hidden');
+  });
+  const submitBtn = document.getElementById('pcw-submit-order');
+  const statusBox = document.getElementById('pcw-order-status');
+  submitBtn.addEventListener('click', async function() {
+    const name = document.getElementById('pcw-client-name').value.trim();
+    const contact = document.getElementById('pcw-client-contact').value.trim();
+    const date = document.getElementById('pcw-client-date').value;
+    const details = document.getElementById('pcw-order-summary').value;
+    if (!name || !contact) {
+      alert('Пожалуйста, укажите ваше имя и телефон или Telegram для связи.');
+      return;
+    }
+    submitBtn.disabled = true;
+    const origText = submitBtn.textContent;
+    submitBtn.textContent = 'Отправляю заявку...';
+    statusBox.classList.add('pcw-hidden');
+    try {
+      const response = await fetch(cfg.RENDER_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name,
+          contact: contact,
+          date: date,
+          details: details
+        })
+      });
+      if (!response.ok) {
+        throw new Error('Server error');
+      }
+      statusBox.textContent = 'Заявка успешно отправлена! Я свяжусь с вами в ближайшее время.';
+      statusBox.classList.remove('pcw-hidden');
+      submitBtn.textContent = 'Отправлено ✓';
+    } catch (err) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(details).catch(function() {});
+      }
+      statusBox.textContent = 'Не удалось отправить автоматически. Параметры расчёта скопированы в буфер обмена — напишите мне в Telegram через раздел Контакты.';
+      statusBox.classList.remove('pcw-hidden');
+      submitBtn.disabled = false;
+      submitBtn.textContent = origText;
+    }
+  });
+});
+</script>
