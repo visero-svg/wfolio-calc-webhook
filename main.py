@@ -8,7 +8,7 @@ app = FastAPI()
 
 ALLOWED_ORIGINS = [
     "https://aleksviphoto.ru",
-    "https://www.aleksviphoto.ru",
+    "https://aleksviphoto.ru",
 ]
 
 app.add_middleware(
@@ -22,47 +22,45 @@ app.add_middleware(
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
 CHAT_ID = os.getenv("CHAT_ID", "")
 
-
 class OrderPayload(BaseModel):
     name: str
     contact: str
     date: str = ""
     details: str
 
-
 @app.get("/")
 @app.get("/health")
 async def health_check():
     return {"status": "ok"}
 
-
+@app.post("/")
 @app.post("/api/order")
 async def send_order(order: OrderPayload):
     if not BOT_TOKEN or not CHAT_ID:
         raise HTTPException(status_code=500, detail="Server credentials not configured")
 
     message_lines = [
-        "📸 *Новая заявка с калькулятора (aleksviphoto.ru)*",
+        "📸 Новая заявка с калькулятора (aleksviphoto.ru)",
         "",
-        f"👤 *Имя:* {order.name}",
-        f"📞 *Контакт:* {order.contact}",
-        f"📅 *Желаемая дата:* {order.date or 'Не указана'}",
+        f"👤 Имя: {order.name}",
+        f"📞 Контакт: {order.contact}",
+        f"📅 Желаемая дата: {order.date or 'Не указана'}",
         "",
         order.details,
     ]
     text = "\n".join(message_lines)
 
-    tg_url = f"https://telegram.org{BOT_TOKEN}/sendMessage"
+    tg_url = "https://" + "api.telegram.org" + f"/bot{BOT_TOKEN}/sendMessage"
     payload = {
         "chat_id": CHAT_ID,
         "text": text,
-        "parse_mode": "Markdown",
     }
 
     async with httpx.AsyncClient(timeout=15.0) as client:
         resp = await client.post(tg_url, json=payload)
 
     if resp.status_code != 200:
-        raise HTTPException(status_code=502, detail="Failed to send Telegram message")
+        raise HTTPException(status_code=502, detail=f"Telegram API error: {resp.text}")
 
     return {"ok": True}
+
